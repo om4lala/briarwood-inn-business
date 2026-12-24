@@ -81,3 +81,13 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .room-swap { animation: heroRise .5s var(--ease-out) both; }
 }
+
+/* Phone menu: the panel opens down to its own height, the links follow in order, and the icon turns into a close mark. */
+.menu-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--ease-out), opacity .25s ease; }
+.menu-panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.menu-link { opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s var(--ease-out); }
+.menu-panel[data-open="true"] .menu-link { opacity: 1; transform: none; transition-delay: calc(60ms + var(--i) * 40ms); }
+.menu-icon > svg { transition: opacity .2s ease, transform .35s var(--ease-out); }
+.menu-icon-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.menu-icon[data-open="true"] .menu-icon-bars { opacity: 0; transform: rotate(90deg) scale(.6); }
+.menu-icon[data-open="true"] .menu-icon-close { opacity: 1; transform: none; }
