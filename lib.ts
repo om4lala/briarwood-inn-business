@@ -10,6 +10,7 @@ export const srcSet = (name: string) => `${img(name, 800)} 800w, ${img(name, 160
 export const scrollToId = (id: string) => {
   const el = document.getElementById(id);
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - 72;
+  const header = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+  const top = el.getBoundingClientRect().top + window.scrollY - header - 8;
   window.scrollTo({ top, behavior: 'smooth' });
 };

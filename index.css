@@ -9,8 +9,22 @@
   src: url("/fonts/figtree-latin.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Lora";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/lora-latin.woff2") format("woff2");
+}
+
 @theme {
   --font-sans: "Figtree", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --color-navy: #13294B;
+  --color-navy-dark: #0C1C35;
+  --color-navy-soft: #E9EEF5;
+  --color-gold: #B08D57;
+  --color-mist: #F5F6F8;
   /* Warm neutrals taken from the building: beige stucco, brown roof, evening sky. */
   --color-brand-50: #FAF8F5;
   --color-brand-100: #F3EFE9;
@@ -34,9 +48,9 @@
 
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); letter-spacing: -0.005em; }
-h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
 p { text-wrap: pretty; }
-:focus-visible { outline: 2px solid var(--color-roof); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -63,14 +77,6 @@ p { text-wrap: pretty; }
   .js [data-reveal-delay="2"] { transition-delay: .16s; }
 }
 
-/* Reframe (taste skill story transition): close on the entrance, pulling back to the whole building. */
-.reframe { container-type: inline-size; }
-.reframe-scene { position: relative; overflow: clip; aspect-ratio: 4 / 3; max-block-size: 100svh; inline-size: 100%; margin-inline: auto; }
-@media (max-width: 767px) { .reframe-scene { aspect-ratio: 3 / 4; } }
-.reframe-photo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 57% 52%; transform-origin: 57% 52%; transform: scale(var(--zoom, 1)); will-change: transform; }
-.reframe[data-running] { block-size: calc(100svh + 70svh); }
-@media (max-width: 767px) { .reframe[data-running] { block-size: calc(100svh + 45svh); } }
-.reframe[data-running] .reframe-scene { position: sticky; top: 0; block-size: 100svh; aspect-ratio: auto; max-block-size: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .room-swap { animation: heroRise .5s var(--ease-out) both; }

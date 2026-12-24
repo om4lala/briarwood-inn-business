@@ -1,10 +1,16 @@
 import React from 'react';
-import { PHONE_LABEL, PHONE_TEL, scrollToId, srcSet, img } from '../lib';
+import { BedDouble, CalendarDays, ShieldCheck } from 'lucide-react';
+import { PHONE_LABEL, PHONE_TEL, srcSet, img } from '../lib';
 
-/* Horizon opening: the real building as the skyline, type set on the calm forecourt, one action. */
+const rates = [
+  { icon: BedDouble, label: 'Rooms from', value: '$65.99 a night' },
+  { icon: CalendarDays, label: 'Weekly stays', value: '$425 a week' },
+  { icon: ShieldCheck, label: 'Cancel 24 hours ahead', value: 'Full refund' },
+];
+
 const Hero: React.FC = () => (
-  <section id="top" className="hero-enter sticky top-0 isolate flex min-h-[88svh] items-end overflow-hidden bg-brand-900 text-white md:min-h-[min(100svh,62vw)]">
-    <picture className="absolute inset-0 -z-10">
+  <section id="top" className="relative">
+    <div className="hero-enter relative isolate flex min-h-[68svh] items-center justify-center overflow-hidden bg-navy-dark md:min-h-[78svh]">
       <img
         src={img('hotel_image_1', 1600)}
         srcSet={srcSet('hotel_image_1')}
@@ -13,28 +19,34 @@ const Hero: React.FC = () => (
         width={1600}
         height={1200}
         fetchPriority="high"
-        className="hero-photo h-full w-full object-cover object-[50%_50%] md:object-[50%_42%]"
+        className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[50%_45%]"
       />
-    </picture>
-    <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/40 via-black/0 via-45% to-black/75 md:via-50% md:to-black/55" />
-
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pb-28 md:flex-row md:items-end md:justify-between md:px-8 md:pb-16">
-      <div className="max-w-2xl">
-        <h1 className="text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[0.96]">
-          <span className="hero-word inline-block">Briarwood</span>{' '}
-          <span className="hero-word inline-block">Inn,</span>{' '}
-          <span className="hero-word inline-block">Fairfield</span>
-        </h1>
-        <p className="hero-side mt-4 max-w-[38ch] text-lg leading-relaxed text-white/90 md:mt-5 md:text-xl">
-          Quiet single-story rooms on Market Avenue. Rooms from $65.99 a night when you book by phone.
+      <div className="absolute inset-0 -z-10 bg-navy-dark/45" />
+      <div className="mx-auto max-w-3xl px-5 pb-16 text-center text-white md:pb-24">
+        <p className="hero-side text-lg text-white/90">Fairfield, Illinois</p>
+        <h1 className="hero-word mt-3 text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[1.05]">Welcome to Briarwood Inn</h1>
+        <p className="hero-side mx-auto mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 md:text-xl">
+          A cozy, single-story inn with comfortable rooms, extended stays and hometown hospitality.
         </p>
       </div>
-      <div className="hero-side flex flex-wrap items-center gap-x-6 gap-y-3 md:flex-col md:items-end">
-        <a href={PHONE_TEL} className="hidden rounded-full bg-white px-7 py-4 text-lg font-semibold text-brand-900 transition-colors hover:bg-brand-100 md:inline-block">
+    </div>
+
+    {/* Rates bar: the classic booking strip, overlapping the photo */}
+    <div className="relative z-10 mx-auto -mt-12 max-w-6xl px-5 md:-mt-14 md:px-8">
+      <div className="grid overflow-hidden rounded-lg bg-white shadow-[0_12px_40px_rgba(12,28,53,0.18)] md:grid-cols-[repeat(3,1fr)_auto]">
+        <div className="grid grid-cols-3 divide-x divide-slate-200 md:contents">
+          {rates.map(({ icon: Icon, label, value }) => (
+            <div key={label} className="flex flex-col items-center gap-1 px-2 py-4 text-center md:flex-row md:gap-4 md:border-r md:border-slate-200 md:px-6 md:py-6 md:text-left">
+              <Icon className="h-6 w-6 shrink-0 text-gold md:h-7 md:w-7" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-slate-500 md:text-sm">{label}</span>
+                <span className="block text-sm font-semibold text-navy md:text-lg">{value}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+        <a href={PHONE_TEL} className="hidden items-center justify-center bg-navy px-8 py-4 text-lg md:flex font-semibold text-white transition-colors hover:bg-navy-dark">
           Call {PHONE_LABEL}
-        </a>
-        <a href="#rooms" onClick={(e) => { e.preventDefault(); scrollToId('rooms'); }} className="text-lg underline underline-offset-4">
-          Choose a room
         </a>
       </div>
     </div>
