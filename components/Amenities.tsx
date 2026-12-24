@@ -17,11 +17,12 @@ const Amenities: React.FC = () => (
         sizes="(min-width: 768px) 50vw, 100vw"
         alt="Breakfast area with tables, chairs and the coffee counter"
         loading="lazy"
+        data-reveal="picture"
         width={1600}
         height={1200}
         className="aspect-[4/3] w-full rounded-xl object-cover"
       />
-      <div>
+      <div data-reveal data-reveal-delay="1">
         <h2 className="text-4xl font-semibold md:text-5xl">What's on site</h2>
         <dl className="mt-8 divide-y divide-brand-200 border-y border-brand-200">
           {amenities.map((a) => (

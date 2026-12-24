@@ -7,6 +7,7 @@ import PropertyGallery from './components/PropertyGallery';
 import Footer from './components/Footer';
 import CallBar from './components/CallBar';
 import { Room } from './types';
+import { useReveal } from './useReveal';
 import { ADDRESS, MAPS_URL, PHONE_LABEL, PHONE_TEL, img, srcSet } from './lib';
 
 // Ordered by price. Facts and prices unchanged from the live site.
@@ -46,14 +47,17 @@ const Section: React.FC<{ id: string; className?: string; children: React.ReactN
   </section>
 );
 
-const App: React.FC = () => (
+const App: React.FC = () => {
+  useReveal();
+  return (
   <div className="min-h-screen bg-white">
     <Navbar />
     <main>
+      <div className="relative">
       <Hero />
 
-      <Section id="rooms" className="py-20 md:py-28">
-        <div className="max-w-2xl">
+      <Section id="rooms" className="relative z-10 bg-white py-20 md:py-28">
+        <div data-reveal className="max-w-2xl">
           <h2 className="text-4xl font-semibold md:text-5xl">Rooms</h2>
           <p className="mt-4 text-lg leading-relaxed text-brand-600">
             These rates are for reservations made directly by phone. Prices are per night, plus tax.
@@ -63,10 +67,11 @@ const App: React.FC = () => (
           {rooms.map((room, i) => <RoomRow key={room.id} room={room} flip={i % 2 === 1} />)}
         </div>
       </Section>
+      </div>
 
       <section id="weekly" className="scroll-mt-20 bg-brand-900 text-white">
         <div className="mx-auto grid max-w-7xl md:grid-cols-2">
-          <div className="px-5 py-20 md:px-8 md:py-28">
+          <div data-reveal className="px-5 py-20 md:px-8 md:py-28">
             <h2 className="text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[1.02]">Staying a week or longer? $425 a week.</h2>
             <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-white/80">
               Extended stays are booked by phone. Call the front desk to check which rooms are open for your dates.
@@ -118,7 +123,7 @@ const App: React.FC = () => (
 
       <section id="find-us" className="scroll-mt-20 border-t border-brand-200">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
-          <div className="md:col-span-5">
+          <div data-reveal className="md:col-span-5">
             <h2 className="text-4xl font-semibold md:text-5xl">Find us</h2>
             <p className="mt-6 text-2xl">{ADDRESS}</p>
             <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block rounded-full border border-brand-900 px-7 py-3.5 font-semibold hover:bg-brand-900 hover:text-white">
@@ -130,6 +135,7 @@ const App: React.FC = () => (
             srcSet={srcSet('hotel_image_4')}
             sizes="(min-width: 768px) 58vw, 100vw"
             alt="Briarwood Inn and its parking lot on a sunny day"
+            data-reveal="picture"
             loading="lazy"
             width={1600}
             height={1200}
@@ -151,7 +157,7 @@ const App: React.FC = () => (
         />
         <div className="absolute inset-0 -z-10 bg-black/55" />
         <div className="mx-auto max-w-7xl px-5 py-28 text-white md:px-8 md:py-40">
-          <h2 className="max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] font-semibold leading-[1.02]">Book your stay with the front desk.</h2>
+          <h2 data-reveal className="max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] font-semibold leading-[1.02]">Book your stay with the front desk.</h2>
           <a href={PHONE_TEL} className="mt-8 inline-block rounded-full bg-white px-7 py-4 text-lg font-semibold text-brand-900 hover:bg-brand-100">
             Call {PHONE_LABEL}
           </a>
@@ -161,6 +167,7 @@ const App: React.FC = () => (
     <Footer />
     <CallBar />
   </div>
-);
+  );
+};
 
 export default App;

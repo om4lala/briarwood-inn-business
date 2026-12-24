@@ -11,14 +11,14 @@ const RoomRow: React.FC<{ room: Room; flip?: boolean }> = ({ room, flip }) => {
 
   return (
     <article id={`room-${room.id}`} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-      <div className={`aspect-[4/3] overflow-hidden rounded-xl bg-brand-100 md:col-span-7 ${flip ? 'md:order-2' : ''}`}>
+      <div data-reveal="picture" className={`aspect-[4/3] overflow-hidden rounded-xl bg-brand-100 md:col-span-7 ${flip ? 'md:order-2' : ''}`}>
         <ImageSlider
           images={photos.map((p) => img(p, 800))}
           alt={room.name}
           onImageClick={(i) => { setIndex(i); setOpen(true); }}
         />
       </div>
-      <div className="md:col-span-5">
+      <div data-reveal data-reveal-delay="1" className="md:col-span-5">
         <h3 className="text-3xl font-semibold">{room.name}</h3>
         <p className="mt-2 text-lg">
           <span className="font-semibold">{room.price}</span> a night, plus tax
