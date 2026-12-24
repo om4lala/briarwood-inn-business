@@ -14,8 +14,3 @@ export interface Amenity {
   description: string;
   iconName: string;
 }
-
-export interface ChatMessage {
-  role: 'user' | 'model';
-  text: string;
-}

@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react';
 const Hero: React.FC = () => {
   const scrollToRooms = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const element = document.getElementById('rooms');
+    const element = document.getElementById('explore');
     
     if (element) {
       const offset = 100; // Account for fixed header height

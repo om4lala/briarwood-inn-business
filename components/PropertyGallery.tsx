@@ -5,7 +5,6 @@ import ImageLightbox from './ImageLightbox';
 interface PropertyImage {
   id: string;
   localUrl: string;
-  fallbackUrl: string;
   title: string;
 }
 
@@ -13,49 +12,41 @@ const TOUR_GALLERY: PropertyImage[] = [
   {
     id: 'prop-ext-1',
     localUrl: '/property/hotel_image_1.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
     title: 'Exterior Frontage',
   },
   {
     id: 'prop-ext-4',
     localUrl: '/property/hotel_image_4.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
     title: 'Exterior Driveway',
   },
   {
     id: 'prop-lobby',
     localUrl: '/property/front_desk_night_window.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1498503182468-3b51cbb6cb24?auto=format&fit=crop&w=1200&q=80',
     title: 'Lobby Front Desk Window',
   },
   {
     id: 'prop-breakfast-1',
     localUrl: '/property/breakfast_area.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80',
     title: 'Breakfast Area',
   },
   {
     id: 'prop-breakfast-2',
     localUrl: '/property/breakfast_area_2.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80',
     title: 'Breakfast Dining Area',
   },
   {
     id: 'prop-hallway-left',
     localUrl: '/property/hallway_left.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=1200&q=80',
     title: 'Left Hallway Wing',
   },
   {
     id: 'prop-hallway-right',
     localUrl: '/property/hallway_right.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=1200&q=80',
     title: 'Right Hallway Wing',
   },
   {
     id: 'prop-vending',
     localUrl: '/property/vending_area.png',
-    fallbackUrl: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80',
     title: 'Vending & Ice Area',
   }
 ];
@@ -68,7 +59,7 @@ export const PropertyGallery: React.FC = () => {
 
   // Get active URL (local or fallback if local fails/is empty)
   const getImageUrl = (image: PropertyImage) => {
-    return failedImages[image.id] ? image.fallbackUrl : image.localUrl;
+    return image.localUrl;
   };
 
   // Auto-slide effect (5 seconds)
