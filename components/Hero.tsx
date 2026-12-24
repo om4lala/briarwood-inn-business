@@ -1,69 +1,45 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { PHONE_LABEL, PHONE_TEL, scrollToId, srcSet, img } from '../lib';
 
-const Hero: React.FC = () => {
-  const scrollToRooms = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const element = document.getElementById('explore');
-    
-    if (element) {
-      const offset = 100; // Account for fixed header height
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  return (
-    <div className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background Image with Fixed Position for Parallax feel */}
-      <div className="absolute inset-0 z-0">
+/* Horizon opening: the real building as the skyline, title low left, one action low right. */
+const Hero: React.FC = () => (
+  <section id="top" className="relative isolate md:min-h-[min(100svh,62vw)]">
+    <div className="relative aspect-[4/3] md:aspect-auto md:absolute md:inset-0 md:h-auto">
+      <picture>
+        <source media="(max-width: 767px)" srcSet={srcSet('hotel_hero')} sizes="100vw" />
         <img
-          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
-          alt="Fairfield Countryside"
-          className="w-full h-full object-cover brightness-75"
+        src={img('hotel_image_1', 1600)}
+        srcSet={srcSet('hotel_image_1')}
+        sizes="100vw"
+        alt="Briarwood Inn from the parking lot at sunset: a long single-story building with a covered entrance"
+        width={1600}
+        height={1200}
+        fetchPriority="high"
+        className="h-full w-full object-cover object-[50%_42%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/30" />
-      </div>
+      </picture>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent md:via-black/0 md:to-black/55" />
+    </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-12 animate-fade-in-up">
-        <h2 className="text-white/90 text-sm md:text-base font-bold tracking-[0.3em] uppercase mb-6">
-          Welcome to the Countryside
-        </h2>
-        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-2 leading-none tracking-tight">
-          Briarwood Inn
+    <div className="relative mx-auto flex max-w-7xl flex-col gap-6 px-5 pb-10 pt-8 md:min-h-[min(100svh,62vw)] md:flex-row md:items-end md:justify-between md:px-8 md:pb-16 md:pt-0 md:text-white">
+      <div className="max-w-2xl">
+        <h1 className="text-[clamp(2.4rem,7vw,6.5rem)] font-semibold leading-[0.98]">
+          Briarwood Inn, Fairfield
         </h1>
-        <h2 className="font-serif text-3xl md:text-5xl text-brand-200 mb-8 font-light italic">
-          Fairfield
-        </h2>
-        <div className="w-24 h-px bg-white/60 mx-auto mb-8"></div>
-        <p className="text-white/90 text-lg md:text-2xl font-light mb-12 max-w-2xl mx-auto font-sans leading-relaxed">
-          A cozy, single-story sanctuary where comfort meets tradition. <br className="hidden md:block"/>
-          Your quiet home away from home in Fairfield, IL.
+        <p className="mt-5 max-w-[40ch] text-lg leading-relaxed md:text-xl md:text-white/90">
+          Quiet single-story rooms on Market Avenue in Fairfield, Illinois. The front desk takes bookings by phone.
         </p>
-        <div className="flex flex-col sm:flex-row gap-6 justify-center">
-          <a
-            href="#rooms"
-            onClick={scrollToRooms}
-            className="px-10 py-4 bg-white text-brand-900 text-sm font-bold uppercase tracking-widest hover:bg-brand-50 transition-colors duration-300 cursor-pointer"
-          >
-            View Rooms
-          </a>
-        </div>
       </div>
-
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white/50 animate-bounce">
-        <ChevronDown size={32} strokeWidth={1} />
+      <div className="flex flex-col items-start gap-3 md:items-end">
+        <a href={PHONE_TEL} className="hidden rounded-full bg-white px-7 py-4 text-lg font-semibold text-brand-900 transition-colors hover:bg-brand-100 md:inline-block">
+          Call {PHONE_LABEL}
+        </a>
+        <a href="#rooms" onClick={(e) => { e.preventDefault(); scrollToId('rooms'); }} className="text-base underline underline-offset-4">
+          See rooms and prices
+        </a>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default Hero;

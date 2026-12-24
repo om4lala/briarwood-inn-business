@@ -111,7 +111,9 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({
             )}
             <img
               src={img}
-              alt={`${alt} - View ${idx + 1}`}
+              loading={idx === 0 ? undefined : "lazy"}
+              decoding="async"
+              alt={`${alt}, photo ${idx + 1}`}
               referrerPolicy="no-referrer"
               onLoad={(e) => {
                 const target = e.currentTarget;

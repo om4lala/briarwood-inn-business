@@ -1,163 +1,84 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Hotel, Phone } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { PHONE_LABEL, PHONE_TEL, scrollToId } from '../lib';
+
+const links = [
+  { name: 'Rooms', id: 'rooms' },
+  { name: 'Weekly stays', id: 'weekly' },
+  { name: 'Property', id: 'property' },
+  { name: 'Policies', id: 'policies' },
+  { name: 'Find us', id: 'find-us' },
+];
 
 const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [logoError, setLogoError] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Rooms', href: '#rooms' },
-    { name: 'Property Tour', href: '#gallery' },
-    { name: 'Amenities', href: '#amenities' },
-    { name: 'Policies', href: '#policies' },
-  ];
-
-  const phoneNumber = "tel:+16188423667";
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const targetId = href.replace('#', '');
-    
-    // Set hash to let App.tsx state-synced listener trigger the active tab state
-    window.location.hash = href;
-    
-    const elementId = (targetId === 'rooms' || targetId === 'gallery') ? 'explore' : targetId;
-    const element = document.getElementById(elementId);
-    
-    if (element) {
-      // Default offset for fixed header
-      let offset = 100; 
-
-      // On desktop, scroll further down for the explore section so the active tabs are clearly visible.
-      if ((targetId === 'rooms' || targetId === 'gallery') && window.innerWidth >= 768) {
-        offset = 40;
-      }
-
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      
-      setIsOpen(false);
-    }
+    setOpen(false);
+    scrollToId(id);
+    history.replaceState(null, '', `#${id}`);
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  const onPhoto = !solid && !open;
 
   return (
-    <div className="fixed w-full z-50 transition-all duration-500 flex flex-col">
-      {/* Announcement Bar */}
-      <div className="bg-brand-900 text-white text-xs sm:text-sm font-medium tracking-wide py-2.5 px-4 text-center shadow-md relative z-50">
-        <span className="font-bold text-brand-300 uppercase tracking-[0.2em] mr-2 text-[10px] sm:text-xs">Exclusive Deal</span> 
-        Extended stays now <strong className="text-white">$425/week</strong>. 
-        <a href="tel:+16188423667" className="ml-2 underline hover:text-brand-200 transition-colors inline-flex items-center gap-1">
-          <Phone className="h-3 w-3 inline" /> Call to book
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        onPhoto ? 'bg-transparent text-white' : 'bg-white/95 text-brand-900 shadow-[0_1px_0_var(--color-brand-200)] backdrop-blur'
+      }`}
+    >
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main">
+        <a href="#top" rel="home" onClick={(e) => { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-3">
+          <img src="/img/logo-192.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-md bg-white" />
+          <span className="text-lg font-semibold">Briarwood Inn</span>
         </a>
-      </div>
 
-      {/* Main Navigation */}
-      <nav 
-        className={`w-full transition-all duration-500 ${
-          scrolled || isOpen ? 'bg-white/95 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4 md:py-6'
-        }`}
-      >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <div className="flex-shrink-0 flex items-center gap-3 cursor-pointer group" onClick={scrollToTop}>
-            {!logoError ? (
-              <img 
-                src="/BriarwoodInnLogo.png" 
-                alt="Briarwood Inn Logo" 
-                className="h-10 w-auto object-contain block rounded-md group-hover:scale-105 transition-transform duration-300"
-                referrerPolicy="no-referrer"
-                onError={() => setLogoError(true)}
-              />
-            ) : (
-              <div className={`p-2 rounded-sm transition-colors ${scrolled || isOpen ? 'text-brand-900' : 'text-white'}`}>
-                 <Hotel className="h-6 w-6" />
-              </div>
-            )}
-            <span className={`font-serif text-xl sm:text-2xl font-semibold tracking-wide transition-colors duration-300 ${scrolled || isOpen ? 'text-brand-900' : 'text-white'}`}>
-              Briarwood Inn <span className="hidden sm:inline">Fairfield</span>
-            </span>
-          </div>
-          
-          <div className="hidden md:flex items-center space-x-10">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${
-                  scrolled ? 'text-brand-700 hover:text-brand-900' : 'text-white/90 hover:text-white'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-            <a 
-              href={phoneNumber}
-              className={`flex items-center gap-2 px-8 py-3 rounded-sm text-xs font-bold uppercase tracking-widest transition-all duration-300 ${
-              scrolled 
-                ? 'bg-brand-900 text-white hover:bg-brand-700' 
-                : 'bg-white text-brand-900 hover:bg-brand-50'
-            }`}>
-              <Phone className="h-3 w-3" />
-              Call to Book
-            </a>
-          </div>
-
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className={`focus:outline-none transition-colors ${scrolled || isOpen ? 'text-brand-900' : 'text-white'}`}
-            >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <div className={`md:hidden absolute top-full left-0 w-full bg-white border-t border-brand-100 transition-all duration-300 ease-in-out origin-top ${isOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 h-0 overflow-hidden'}`}>
-        <div className="px-6 py-8 space-y-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-brand-800 block text-lg font-serif italic cursor-pointer"
-            >
-              {link.name}
+        <div className="hidden items-center gap-7 text-[15px] md:flex">
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="underline-offset-4 hover:underline">
+              {l.name}
             </a>
           ))}
-          <a href={phoneNumber} className="w-full mt-6 bg-brand-900 text-white py-4 rounded-sm text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2">
-            <Phone className="h-4 w-4" />
-            Call to Book
+          <a
+            href={PHONE_TEL}
+            className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${
+              onPhoto ? 'bg-white text-brand-900 hover:bg-brand-100' : 'bg-roof text-white hover:bg-roof-dark'
+            }`}
+          >
+            Call {PHONE_LABEL}
           </a>
         </div>
-      </div>
-    </nav>
-    </div>
+
+        <button
+          className="-mr-2 p-2 md:hidden"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="border-t border-brand-200 bg-white px-5 pb-6 pt-2 md:hidden">
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="block py-3 text-lg">
+              {l.name}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
   );
 };
 

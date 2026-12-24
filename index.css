@@ -1,23 +1,43 @@
 @import "tailwindcss";
 
+/* Figtree, SIL Open Font License (see /fonts/OFL-Figtree.txt). Self-hosted so the CSP needs no font host. */
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/figtree-latin.woff2") format("woff2");
+}
+
 @theme {
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "DM Sans", sans-serif;
-  --color-brand-50: #F0F9FF;
-  --color-brand-100: #E0F2FE;
-  --color-brand-200: #BAE6FD;
-  --color-brand-300: #7DD3FC;
-  --color-brand-400: #38BDF8;
-  --color-brand-500: #0284C7;
-  --color-brand-600: #0369A1;
-  --color-brand-700: #0369A1;
-  --color-brand-800: #075985;
-  --color-brand-900: #0C4A6E;
-  --color-brand-950: #082F49;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  /* Warm neutrals taken from the building: beige stucco, brown roof, evening sky. */
+  --color-brand-50: #FAF8F5;
+  --color-brand-100: #F3EFE9;
+  --color-brand-200: #E6E0D6;
+  --color-brand-300: #CBBFAE;
+  --color-brand-400: #A8977F;
+  --color-brand-500: #7A6A55;
+  --color-brand-600: #5F5243;
+  --color-brand-700: #4A3F33;
+  --color-brand-800: #352C23;
+  --color-brand-900: #1F1A15;
+  --color-brand-950: #14110D;
+  --color-roof: #7A4A2A;
+  --color-roof-dark: #5E3820;
+  --color-sky: #2F6EA5;
   --animate-fadeIn: fadeIn 0.25s ease-out forwards;
   --animate-scaleIn: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-fade-in-up: fadeInUp 0.8s ease-out both;
   @keyframes fadeIn { 0% { opacity: 0 } 100% { opacity: 1 } }
   @keyframes scaleIn { 0% { transform: scale(0.96); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
-  @keyframes fadeInUp { 0% { transform: translateY(12px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); letter-spacing: -0.005em; }
+h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--color-roof); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

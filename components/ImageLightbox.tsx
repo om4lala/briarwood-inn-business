@@ -103,7 +103,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-white">
-          <h4 className="font-serif text-lg md:text-xl font-medium tracking-tight text-white/90">{title}</h4>
+          <h4 className="text-lg md:text-xl font-medium tracking-tight text-white/90">{title}</h4>
           {images.length > 1 && (
             <p className="text-xs text-white/60 mt-0.5">
               Image {currentIndex + 1} of {images.length}

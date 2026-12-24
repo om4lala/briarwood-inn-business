@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Maximize2, ChevronLeft, ChevronRight, HelpCircle } from 'lucide-react';
+import { Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
 
 interface PropertyImage {
@@ -10,44 +10,44 @@ interface PropertyImage {
 
 const TOUR_GALLERY: PropertyImage[] = [
   {
-    id: 'prop-ext-1',
-    localUrl: '/property/hotel_image_1.png',
-    title: 'Exterior Frontage',
-  },
-  {
-    id: 'prop-ext-4',
-    localUrl: '/property/hotel_image_4.png',
-    title: 'Exterior Driveway',
-  },
-  {
     id: 'prop-lobby',
-    localUrl: '/property/front_desk_night_window.png',
+    localUrl: '/img/front_desk_night_window-1600.webp',
     title: 'Lobby Front Desk Window',
   },
   {
     id: 'prop-breakfast-1',
-    localUrl: '/property/breakfast_area.png',
+    localUrl: '/img/breakfast_area-1600.webp',
     title: 'Breakfast Area',
   },
   {
     id: 'prop-breakfast-2',
-    localUrl: '/property/breakfast_area_2.png',
+    localUrl: '/img/breakfast_area_2-1600.webp',
     title: 'Breakfast Dining Area',
   },
   {
     id: 'prop-hallway-left',
-    localUrl: '/property/hallway_left.png',
+    localUrl: '/img/hallway_left-1600.webp',
     title: 'Left Hallway Wing',
   },
   {
     id: 'prop-hallway-right',
-    localUrl: '/property/hallway_right.png',
+    localUrl: '/img/hallway_right-1600.webp',
     title: 'Right Hallway Wing',
   },
   {
     id: 'prop-vending',
-    localUrl: '/property/vending_area.png',
+    localUrl: '/img/vending_area-1600.webp',
     title: 'Vending & Ice Area',
+  },
+  {
+    id: 'prop-ext-1',
+    localUrl: '/img/hotel_image_1-1600.webp',
+    title: 'Exterior Frontage',
+  },
+  {
+    id: 'prop-ext-4',
+    localUrl: '/img/hotel_image_4-1600.webp',
+    title: 'Exterior Driveway',
   }
 ];
 
@@ -87,7 +87,7 @@ export const PropertyGallery: React.FC = () => {
     <div className="max-w-5xl mx-auto space-y-4">
       {/* Interactive Showcase Slider */}
       <div 
-        className="relative w-full h-[320px] sm:h-[400px] md:h-[480px] lg:h-[520px] bg-brand-950 rounded-2xl overflow-hidden shadow-md select-none group cursor-pointer border border-brand-100/50"
+        className="relative w-full h-[320px] sm:h-[400px] md:h-[480px] lg:h-[520px] bg-brand-100 rounded-xl overflow-hidden shadow-md select-none group cursor-pointer border border-brand-100/50"
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
         onClick={() => setLightboxOpen(true)}
@@ -104,6 +104,8 @@ export const PropertyGallery: React.FC = () => {
           >
             <img
               src={getImageUrl(image)}
+              loading={idx === 0 ? undefined : "lazy"}
+              decoding="async"
               alt={image.title}
               onError={() => {
                 if (!failedImages[image.id]) {
@@ -120,7 +122,7 @@ export const PropertyGallery: React.FC = () => {
 
         {/* Floating Slide Index Counter (Top Right) - Styled with light brand blue background and dark text */}
         {TOUR_GALLERY.length > 1 && (
-          <div className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-brand-50/95 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-widest text-brand-900 z-30 border border-brand-300 shadow-sm font-bold">
+          <div className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-brand-50/95 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs text-brand-900 z-30 border border-brand-300 font-semibold">
             {currentIndex + 1} / {TOUR_GALLERY.length}
           </div>
         )}
@@ -132,7 +134,7 @@ export const PropertyGallery: React.FC = () => {
             setLightboxOpen(true);
           }}
           className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-brand-50/95 backdrop-blur-md p-2.5 rounded-full text-brand-900 z-30 border border-brand-300 shadow-sm hover:bg-brand-100 hover:text-brand-950 hover:border-brand-400 transition-all duration-300 hover:scale-105"
-          title="View High-Res Fullscreen"
+          title="View full screen" aria-label="View full screen"
         >
           <Maximize2 className="h-4 w-4" />
         </button>
@@ -160,10 +162,7 @@ export const PropertyGallery: React.FC = () => {
 
       {/* Elegant Caption Area - Positioned outside and below the image box */}
       <div className="px-1 py-1 text-center sm:text-left">
-        <span className="inline-block text-[10px] uppercase font-bold tracking-widest text-brand-600 mb-0.5">
-          Property Tour
-        </span>
-        <h4 className="font-serif text-lg sm:text-xl font-bold text-brand-900 leading-tight">
+        <h4 className="text-lg font-semibold text-brand-900">
           {TOUR_GALLERY[currentIndex]?.title}
         </h4>
       </div>
@@ -185,12 +184,6 @@ export const PropertyGallery: React.FC = () => {
             />
           ))}
         </div>
-
-        {/* Hover Pause Info */}
-        <p className="flex items-center gap-1 text-[11px] text-brand-500 font-light order-1 sm:order-2">
-          <HelpCircle className="h-3.5 w-3.5 text-brand-400" />
-          Click to expand to fullscreen • Hover to pause slideshow
-        </p>
       </div>
 
       {/* Lightbox for high-resolution full-screen viewing */}
