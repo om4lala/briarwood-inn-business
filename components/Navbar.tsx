@@ -46,11 +46,11 @@ const Navbar: React.FC = () => {
 
         <div className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="font-medium text-slate-700 hover:text-navy">
+            <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l.id)} className="nav-link relative py-1 font-medium text-slate-700 transition-colors hover:text-navy">
               {l.name}
             </a>
           ))}
-          <a href={PHONE_TEL} className="rounded-md bg-navy px-5 py-3 font-semibold text-white transition-colors hover:bg-navy-dark">
+          <a href={PHONE_TEL} className="rounded-md bg-navy px-5 py-3 font-semibold text-white transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-navy-dark hover:shadow-md">
             Call to book
           </a>
         </div>
