@@ -34,7 +34,7 @@ const Navbar: React.FC = () => {
 
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8 md:py-4" aria-label="Main">
         <a href="#top" rel="home" onClick={(e) => { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-3">
-          <img src="/img/logo-192.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-md" />
+          <img src="/img/logo-192.webp" alt="" width={44} height={44} className="h-11 w-11" />
           <span className="leading-tight">
             <span className="block font-serif text-xl font-semibold text-navy">Briarwood Inn</span>
             <span className="block text-sm text-slate-500">Fairfield, Illinois</span>

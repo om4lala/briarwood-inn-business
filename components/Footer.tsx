@@ -6,7 +6,7 @@ const Footer: React.FC = () => (
     <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-3 md:px-8">
       <div>
         <div className="flex items-center gap-3">
-          <img src="/img/logo-192.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-md bg-white" loading="lazy" />
+          <img src="/img/logo-192.webp" alt="" width={44} height={44} className="h-11 w-11" loading="lazy" />
           <p className="font-serif text-xl font-semibold text-white">Briarwood Inn Fairfield</p>
         </div>
         <p className="mt-4 max-w-[34ch] leading-relaxed">A quiet, single-story inn in Fairfield, Illinois.</p>
