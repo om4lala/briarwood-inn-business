@@ -26,7 +26,7 @@ const Hero: React.FC = () => (
         <p className="hero-side text-lg text-white/90">Fairfield, Illinois</p>
         <h1 className="hero-word mt-3 text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[1.05]">Welcome to Briarwood Inn</h1>
         <p className="hero-side mx-auto mt-5 max-w-[46ch] text-lg leading-relaxed text-white/90 md:text-xl">
-          A cozy, single-story inn with comfortable rooms, extended stays and hometown hospitality.
+          A cozy, single-story inn with comfortable rooms and extended stays. Your quiet home away from home.
         </p>
       </div>
     </div>

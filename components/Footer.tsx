@@ -9,7 +9,7 @@ const Footer: React.FC = () => (
           <img src="/img/logo-192.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-md bg-white" loading="lazy" />
           <p className="font-serif text-xl font-semibold text-white">Briarwood Inn Fairfield</p>
         </div>
-        <p className="mt-4 max-w-[34ch] leading-relaxed">A welcoming, single-story inn with hometown hospitality.</p>
+        <p className="mt-4 max-w-[34ch] leading-relaxed">A quiet, single-story inn in Fairfield, Illinois.</p>
       </div>
       <div>
         <h2 className="font-serif text-lg text-white">Contact</h2>

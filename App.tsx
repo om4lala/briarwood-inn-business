@@ -95,7 +95,7 @@ const App: React.FC = () => {
             className="aspect-[4/3] w-full rounded-lg object-cover shadow-md"
           />
           <div data-reveal data-reveal-delay="1">
-            <Heading center={false} title="Hometown hospitality in Fairfield" />
+            <Heading center={false} title="A quiet place to stay in Fairfield" />
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               Briarwood Inn is a cozy, single-story inn at {ADDRESS.replace(', IL', '')}. Our front desk staff is always here to help with room choices, accessibility and booking details.
             </p>
