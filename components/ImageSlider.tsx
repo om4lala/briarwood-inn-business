@@ -150,8 +150,7 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({
         <>
           <button
             onClick={handlePrev}
-            id="slider-prev-btn"
-            className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2 rounded-full z-20 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-brand-300 opacity-0 group-hover:opacity-100 md:opacity-100"
+            className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/65 text-white p-3 rounded-full z-20 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-brand-300 opacity-0 group-hover:opacity-100 md:opacity-100"
             aria-label="Previous image"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -159,8 +158,7 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({
           
           <button
             onClick={handleNext}
-            id="slider-next-btn"
-            className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2 rounded-full z-20 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-brand-300 opacity-0 group-hover:opacity-100 md:opacity-100"
+            className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/65 text-white p-3 rounded-full z-20 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-brand-300 opacity-0 group-hover:opacity-100 md:opacity-100"
             aria-label="Next image"
           >
             <ChevronRight className="h-5 w-5" />

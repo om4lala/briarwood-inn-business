@@ -4,9 +4,8 @@ import { PHONE_LABEL, PHONE_TEL, scrollToId } from '../lib';
 
 const links = [
   { name: 'Rooms', id: 'rooms' },
-  { name: 'Weekly stays', id: 'weekly' },
   { name: 'Property', id: 'property' },
-  { name: 'Policies', id: 'policies' },
+  { name: 'Rates and policies', id: 'rates' },
   { name: 'Find us', id: 'find-us' },
 ];
 
@@ -15,7 +14,7 @@ const Navbar: React.FC = () => {
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.5);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

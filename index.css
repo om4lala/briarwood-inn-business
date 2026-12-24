@@ -62,3 +62,16 @@ p { text-wrap: pretty; }
   .js [data-reveal-delay="1"] { transition-delay: .08s; }
   .js [data-reveal-delay="2"] { transition-delay: .16s; }
 }
+
+/* Reframe (taste skill story transition): close on the entrance, pulling back to the whole building. */
+.reframe { container-type: inline-size; }
+.reframe-scene { position: relative; overflow: clip; aspect-ratio: 4 / 3; max-block-size: 100svh; inline-size: 100%; margin-inline: auto; }
+@media (max-width: 767px) { .reframe-scene { aspect-ratio: 3 / 4; } }
+.reframe-photo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 57% 52%; transform-origin: 57% 52%; transform: scale(var(--zoom, 1)); will-change: transform; }
+.reframe[data-running] { block-size: calc(100svh + 70svh); }
+@media (max-width: 767px) { .reframe[data-running] { block-size: calc(100svh + 45svh); } }
+.reframe[data-running] .reframe-scene { position: sticky; top: 0; block-size: 100svh; aspect-ratio: auto; max-block-size: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-swap { animation: heroRise .5s var(--ease-out) both; }
+}
