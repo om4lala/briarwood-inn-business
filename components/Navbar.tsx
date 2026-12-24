@@ -63,15 +63,14 @@ const Navbar: React.FC = () => {
         </button>
       </nav>
 
+      <div className="menu-backdrop lg:hidden" data-open={open} onClick={() => setOpen(false)} aria-hidden="true" />
       <div id="mobile-menu" ref={panel} className="menu-panel lg:hidden" data-open={open}>
-        <div className="min-h-0 overflow-hidden">
-          <div className="border-t border-slate-200 bg-white px-5 pb-6 pt-2">
-            {links.map((l, i) => (
-              <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l.id)} style={{ '--i': i } as React.CSSProperties} className="menu-link block border-b border-slate-100 py-3.5 text-lg text-slate-800">
-                {l.name}
-              </a>
-            ))}
-          </div>
+        <div className="menu-sheet border-t border-slate-200 bg-white px-5 pb-6 pt-2 shadow-lg">
+          {links.map((l, i) => (
+            <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l.id)} style={{ '--i': i } as React.CSSProperties} className="menu-link block border-b border-slate-100 py-3.5 text-lg text-slate-800">
+              {l.name}
+            </a>
+          ))}
         </div>
       </div>
     </header>

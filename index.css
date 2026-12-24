@@ -83,8 +83,12 @@ p { text-wrap: pretty; }
 }
 
 /* Phone menu: the panel opens down to its own height, the links follow in order, and the icon turns into a close mark. */
-.menu-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--ease-out), opacity .25s ease; }
-.menu-panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.menu-panel { position: absolute; top: 100%; left: 0; right: 0; overflow: hidden; pointer-events: none; }
+.menu-panel[data-open="true"] { pointer-events: auto; }
+.menu-sheet { transform: translate3d(0, -100%, 0); transition: transform .38s var(--ease-out); will-change: transform; }
+.menu-panel[data-open="true"] .menu-sheet { transform: none; }
+.menu-backdrop { position: absolute; top: 100%; left: 0; right: 0; height: 100vh; z-index: -1; background: rgba(12, 28, 53, .35); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.menu-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
 .menu-link { opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s var(--ease-out); }
 .menu-panel[data-open="true"] .menu-link { opacity: 1; transform: none; transition-delay: calc(60ms + var(--i) * 40ms); }
 .menu-icon > svg { transition: opacity .2s ease, transform .35s var(--ease-out); }
